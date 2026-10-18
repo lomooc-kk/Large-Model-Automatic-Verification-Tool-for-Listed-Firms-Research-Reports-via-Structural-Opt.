@@ -256,7 +256,10 @@ def ingest_kb(kb_dir: Path, config: Optional[OpenVikingConfig] = None,
                 "temp_file_id": upload_id, "to": target, "create_parent": True,
                 "wait": False, "processing_mode": "vectors_only",
                 "args": {"parse_mode": "no_split"},
-                "reason": "B parser export with page/block anchors"})
+                # 空 reason 使服务端跳过“资源原因记忆”步骤：该步骤会调用已配置的
+                # VLM/LLM，本地证据库不应触发模型调用；溯源只保留在 kb_index 与
+                # Markdown 锚点中，不依赖服务端生成的记忆/摘要。
+                "reason": ""})
             result["openviking_used"] = True
             if not isinstance(added, dict):
                 raise OpenVikingError("INVALID_INGEST_RESULT", "ingest")

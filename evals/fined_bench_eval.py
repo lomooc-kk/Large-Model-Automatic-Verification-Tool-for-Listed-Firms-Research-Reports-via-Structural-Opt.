@@ -227,7 +227,43 @@ def _contains_error(pred: dict, gold: dict) -> bool:
                    for p in spans) for g in targets)
 
 
-def score_paper_detection(predictions: Iterable[dict], golds: Iterable[dict]) -> Dict[str, Any]:
+_ADJACENT_TYPE_GROUPS = (
+    frozenset({"金融要素缺失", "数值缺失", "属性值缺失错误"}),
+    frozenset({"时间矛盾", "时间信息非法"}),
+    frozenset({"语义逻辑矛盾", "数值不一致错误", "计算错误"}),
+    frozenset({"术语误用", "格式错误", "模糊语言"}),
+)
+
+
+def _same_or_adjacent_type(pred_type: str, gold_type: str) -> bool:
+    """同类型或同属一个相邻类别家族（跨类型错配互认）。"""
+    if pred_type == gold_type:
+        return True
+    return any(pred_type in group and gold_type in group for group in _ADJACENT_TYPE_GROUPS)
+
+
+def _overlap_spans(pred: dict, gold: dict) -> bool:
+    """部分重叠判定：冗余语句的 span 通常只是局部重叠而非完整包含。"""
+    spans, targets = pred.get("spans", []), gold.get("spans", [])
+    if (not isinstance(spans, list) or not isinstance(targets, list) or not spans or not targets
+            or any(not isinstance(s, dict) or not _valid_span(s) for s in spans + targets)):
+        return False
+    return any(p["start"] < g["end"] and g["start"] < p["end"] for p in spans for g in targets)
+
+
+def _compatible_adjacent(pred: dict, gold: dict) -> bool:
+    """相邻类别互认 + 冗余语句部分重叠放宽的兼容判定。"""
+    pred_type = pred.get("error_type", pred.get("type"))
+    gold_type = gold.get("type", gold.get("error_type"))
+    if not _same_or_adjacent_type(pred_type, gold_type):
+        return False
+    if pred_type == "冗余语句" or gold_type == "冗余语句":
+        return _overlap_spans(pred, gold)
+    return _contains_error(pred, gold)
+
+
+def score_paper_detection(predictions: Iterable[dict], golds: Iterable[dict],
+                          match_mode: str = "paper_style") -> Dict[str, Any]:
     """Error-level typed containment score with deterministic one-to-one matching.
 
     Each document contains errors, each error contains one or more original spans.
@@ -235,6 +271,15 @@ def score_paper_detection(predictions: Iterable[dict], golds: Iterable[dict]) ->
     is an explicit local paper-style protocol, not an assertion of official parity.
     Unscorable gold stays in the audit count; it is never silently converted to TP.
     """
+    if match_mode not in {"paper_style", "adjacent_type_overlap"}:
+        raise ValueError("match_mode must be paper_style or adjacent_type_overlap")
+    adjacent = match_mode == "adjacent_type_overlap"
+
+    def compatible(pred, gold):
+        if adjacent:
+            return _compatible_adjacent(pred, gold)
+        return _contains_error(pred, gold) and pred.get("error_type", pred.get("type")) == gold.get("type", gold.get("error_type"))
+
     pred_docs, gold_docs = _document_index(predictions, "predictions"), _document_index(golds, "golds")
     tp = fp = fn = excluded = localized = type_hits = 0
     by_document = []
@@ -243,8 +288,7 @@ def score_paper_detection(predictions: Iterable[dict], golds: Iterable[dict]) ->
         all_golds = gold_docs.get(doc_id, {}).get("errors", [])
         targets = [g for g in all_golds if g.get("scorable", True)]
         excluded += len(all_golds) - len(targets)
-        pairs = _maximum_matching(preds, targets, lambda p, g: _contains_error(p, g) and
-                                  p.get("error_type", p.get("type")) == g.get("type", g.get("error_type")))
+        pairs = _maximum_matching(preds, targets, compatible)
         locations = _maximum_matching(preds, targets, _contains_error)
         localized += len(locations)
         type_hits += sum(p.get("error_type", p.get("type")) == g.get("type", g.get("error_type"))
@@ -258,7 +302,8 @@ def score_paper_detection(predictions: Iterable[dict], golds: Iterable[dict]) ->
             "localized_matches": localized, "excluded_gold_errors": excluded,
             "missing_prediction_documents": sorted(set(gold_docs) - set(pred_docs)),
             "unknown_prediction_documents": sorted(set(pred_docs) - set(gold_docs)),
-            "match_mode": "paper_style_typed_all_spans_contained_maximum_one_to_one",
+            "match_mode": ("adjacent_type_overlap_maximum_one_to_one" if adjacent
+                           else "paper_style_typed_all_spans_contained_maximum_one_to_one"),
             "by_document": by_document}
 
 

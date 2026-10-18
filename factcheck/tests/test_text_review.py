@@ -4,7 +4,7 @@ import json
 import unittest
 
 from yjcheck.text_context import estimated_input_tokens, missing_ranges, text_windows, text_windows_token_budget
-from yjcheck.text_review import detect_text, _messages
+from yjcheck.text_review import detect_text, _messages, _short_circuit_text_vs_term
 from yjcheck.text_taxonomy import FINED_ERROR_TYPES, canonical_error_type
 
 
@@ -134,12 +134,47 @@ class TextContractTests(unittest.TestCase):
         self.assertEqual(len(result["errors"]), 2)
         self.assertEqual(len({error["id"] for error in result["errors"]}), 2)
 
-    def test_fifteen_types_match_release_labels(self):
-        self.assertEqual(len(set(FINED_ERROR_TYPES)), 15)
-        for name in ("模糊语言", "不一致条款", "属性值缺失错误"):
+    def test_error_types_match_release_labels(self):
+        self.assertEqual(len(set(FINED_ERROR_TYPES)), 16)
+        for name in ("模糊语言", "不一致条款", "属性值缺失错误", "错别字"):
             self.assertIn(name, FINED_ERROR_TYPES)
         self.assertEqual(canonical_error_type("Clause Conflict"), "不一致条款")
         self.assertEqual(canonical_error_type("Calculation Error"), "计算错误")
+        self.assertEqual(canonical_error_type("文本错误"), "错别字")
+        self.assertEqual(canonical_error_type("typo"), "错别字")
+
+
+class TextTermShortCircuitTests(unittest.TestCase):
+    def _error(self, error_id, error_type, start, end):
+        return {"id": error_id, "error_type": error_type,
+                "spans": [{"start": start, "end": end, "text": "x" * (end - start)}]}
+
+    def test_overlapping_text_error_drops_term_misuse(self):
+        text = self._error("t1", "错别字", 0, 4)
+        term = self._error("m1", "术语误用", 0, 4)
+        kept, dropped = _short_circuit_text_vs_term([text, term])
+        self.assertEqual([e["id"] for e in kept], ["t1"])
+        self.assertEqual([e["id"] for e in dropped], ["m1"])
+
+    def test_contained_term_span_is_short_circuited(self):
+        text = self._error("t1", "错别字", 0, 10)
+        term = self._error("m1", "术语误用", 2, 5)
+        kept, dropped = _short_circuit_text_vs_term([text, term])
+        self.assertEqual([e["id"] for e in kept], ["t1"])
+        self.assertEqual([e["id"] for e in dropped], ["m1"])
+
+    def test_disjoint_text_and_term_are_both_kept(self):
+        text = self._error("t1", "错别字", 0, 4)
+        term = self._error("m1", "术语误用", 10, 14)
+        kept, dropped = _short_circuit_text_vs_term([text, term])
+        self.assertEqual(len(kept), 2)
+        self.assertEqual(dropped, [])
+
+    def test_term_misuse_without_text_error_is_kept(self):
+        term = self._error("m1", "术语误用", 0, 4)
+        kept, dropped = _short_circuit_text_vs_term([term])
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(dropped, [])
 
 
 class DeterministicTests(unittest.TestCase):

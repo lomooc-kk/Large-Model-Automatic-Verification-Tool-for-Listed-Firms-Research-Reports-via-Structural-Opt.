@@ -47,3 +47,17 @@ evals/external_benchmarks/__pycache__/
 evals/external_benchmarks/data/
 evals/external_benchmarks/splits/
 evals/external_benchmarks/audit/quarantine_candidates.jsonl
+
+# Finance CPT runtime artifacts (source code and manifests remain versioned).
+/corpora/finance_zh_cpt_kit/out/
+/corpora/finance_zh_cpt_kit/examples/smoke_*.jsonl
+/corpora/finance_zh_cpt_kit/_cache/
+
+# Local portable runtime and temporary report-generation files.
+/tools/node-v*-win-x64/
+/tools/node-v*-win-x64.zip
+/_flow_preview.png
+/_font_test.pdf
+/_pdf_text.txt
+/_read_r2_score.py
+/pytest-of-*/

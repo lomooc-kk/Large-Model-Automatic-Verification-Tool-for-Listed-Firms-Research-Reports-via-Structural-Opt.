@@ -12,6 +12,7 @@ import streamlit as st
 from yjcheck.model import ModelConfig
 from yjcheck.model_runtime import BudgetedChatClient
 from yjcheck.text_review import detect_text
+from yjcheck.uncertainty_reporting import detect_text_sampled
 from yjcheck.review_hints import all_review_hints
 from review_store import ReviewStore, REVIEW_STATUSES, REVIEW_LABELS
 
@@ -88,6 +89,14 @@ def show_text_report(report, check_dir=None):
                 st.text(span.get("text", ""))
                 st.caption(f"原文字符区间 [{span.get('start')}, {span.get('end')})")
             st.write(error.get("reason", ""))
+            if error.get("confidence"):
+                confidence = error["confidence"]
+                band = error.get("decision_band")
+                band_label = {"auto_confirm": "自动确认", "needs_review": "待复核", "drop": "弃用"}.get(band, band)
+                st.caption(
+                    f"置信区间（Wilson）：{confidence.get('votes')}/{confidence.get('trials')} 次命中，"
+                    f"点估计 {confidence.get('p')}，95% 区间 [{confidence.get('lo')}, {confidence.get('hi')}]；"
+                    f"区间判定档 {band_label}。区间只描述重复运行间的一致性，不代替业务正确性判定。")
             if error.get("evidence"):
                 st.json(error["evidence"], expanded=False)
             _review_controls(store, report["document_id"], "text:" + error["id"])
@@ -147,6 +156,14 @@ def text_review_page():
     use_pi = st.checkbox("Pi 自动补证", key="text_review_use_pi",
                          help="由 Pi 调度模型检测及证据检索；外部事实核验另列，不改变文本检测评分口径。")
     kb_dir = st.text_input("证据库目录", key="text_agent_kb_dir") if use_pi else ""
+    sample_ci = st.checkbox("多次采样估计置信区间", key="text_review_sample_ci",
+                            disabled=not use_model or use_pi,
+                            help="对同一文本独立检测 K 次，用 Wilson 区间估计候选稳定性；费用约为单次的 K 倍，不改变确定性判定。")
+    trials = 1
+    if sample_ci and use_model and not use_pi:
+        trials = st.number_input("采样次数 K", min_value=3, max_value=16, value=3, step=1,
+                                 key="text_review_sample_trials",
+                                 help="K≥3 才有可读区间；全票通过时下界到 K=16 才达 0.80。")
     api_key = ""
     api_key_error = None
     if use_model:
@@ -176,9 +193,9 @@ def text_review_page():
                                            model_config=config, kb_dir=kb_dir.strip() or None,
                                            examples=examples)
             else:
-                report = detect_text(content, document_id="text-" + hashlib.sha256(content.encode()).hexdigest(),
-                                     detector="hybrid", chat=client, examples=examples,
-                                     max_input_tokens=client.settings.context_tokens - client.settings.max_output_tokens if client else 16000)
+                report = detect_text_sampled(content, document_id="text-" + hashlib.sha256(content.encode()).hexdigest(),
+                                             detector="hybrid", chat=client, examples=examples, trials=trials,
+                                             max_input_tokens=client.settings.context_tokens - client.settings.max_output_tokens if client else 16000)
             st.session_state["text_review_result"] = report
             directory = Path(__file__).resolve().parent / "data/text_review" / uuid.uuid4().hex
             directory.mkdir(parents=True, exist_ok=False)

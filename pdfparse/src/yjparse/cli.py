@@ -204,7 +204,7 @@ def cmd_import_corpus(args) -> int:
         [Path(value) for value in args.input], Path(args.kb), source_id=args.source_id,
         category=args.category, role=args.role, project=args.project,
         language=args.language, allow_evaluation=args.allow_evaluation,
-        max_records=args.max_records,
+        max_records=args.max_records, corpus_revision=args.corpus_revision,
     )
     print(f"语料文档 {len(manifest['documents'])} 篇，索引块 {manifest['blocks']} 条，"
           f"跳过 {len(manifest['skipped'])} 条")
@@ -342,6 +342,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_corpus.add_argument("--allow-evaluation", action="store_true",
                           help="显式允许导出非生产数据；project 必须使用 eval-* 隔离命名空间")
     p_corpus.add_argument("--max-records", type=int, default=None)
+    p_corpus.add_argument("--corpus-revision", default=None,
+                          help="语料版本/修订号，写入每条索引记录与接入清单")
     p_corpus.set_defaults(func=cmd_import_corpus)
     return parser
 

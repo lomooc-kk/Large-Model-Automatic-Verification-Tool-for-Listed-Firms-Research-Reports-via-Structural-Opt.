@@ -443,7 +443,9 @@ def run(args):
 
 
 def score(args):
+    from functools import partial
     from fined_bench_eval import score_paper_detection
+    score_paper_detection = partial(score_paper_detection, match_mode=getattr(args, "match_mode", "paper_style"))
     rows = read_jsonl(args.inputs)
     by_id = {doc_id(row): row for row in rows}
     golds = read_jsonl(args.gold)
@@ -578,6 +580,9 @@ def main(argv=None):
     scoring.add_argument("--gold", required=True)
     scoring.add_argument("--runs", required=True)
     scoring.add_argument("--out", required=True)
+    scoring.add_argument("--match-mode", choices=("paper_style", "adjacent_type_overlap"),
+                        default="paper_style",
+                        help="评分口径：paper_style=原文完整包含+类型一致；adjacent_type_overlap=相邻类别互认+冗余语句部分重叠放宽")
     sub.add_parser("status")
     args = parser.parse_args(argv)
     if args.command == "status":

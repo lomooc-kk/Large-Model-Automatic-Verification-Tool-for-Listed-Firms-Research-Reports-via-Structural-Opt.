@@ -109,6 +109,42 @@ class PaperScoringTests(unittest.TestCase):
         self.assertEqual(wrong["type_accuracy"], 0)
 
 
+class AdjacentScoringTests(unittest.TestCase):
+    def score(self, preds, golds, match_mode="adjacent_type_overlap"):
+        return score_paper_detection([{"document_id": "d", "errors": preds}],
+                                     [{"document_id": "d", "errors": golds}],
+                                     match_mode=match_mode)
+
+    def test_adjacent_family_types_interchange(self):
+        result = self.score([prediction([span("abcd", 0)], "金融要素缺失")],
+                            [gold([span("abcd", 0)], "数值缺失")])
+        self.assertEqual((result["true_positive"], result["false_positive"], result["false_negative"]), (1, 0, 0))
+
+    def test_non_adjacent_types_do_not_interchange(self):
+        result = self.score([prediction([span("abcd", 0)], "术语误用")],
+                            [gold([span("abcd", 0)], "语义逻辑矛盾")])
+        self.assertEqual((result["true_positive"], result["false_positive"], result["false_negative"]), (0, 1, 1))
+
+    def test_ungrouped_type_still_requires_exact_match(self):
+        result = self.score([prediction([span("abcd", 0)], "金融要素缺失")],
+                            [gold([span("abcd", 0)], "法规引用错误")])
+        self.assertEqual(result["true_positive"], 0)
+
+    def test_redundant_statement_partial_overlap_matches_only_in_adjacent_mode(self):
+        target = [gold([span("abcd", 0)], "冗余语句")]
+        pred = [prediction([span("cde", 2)], "冗余语句")]
+        self.assertEqual(self.score(pred, target)["true_positive"], 1)
+        self.assertEqual(self.score(pred, target, "paper_style")["true_positive"], 0)
+
+    def test_adjacent_mode_reports_its_label(self):
+        result = self.score([], [])
+        self.assertEqual(result["match_mode"], "adjacent_type_overlap_maximum_one_to_one")
+
+    def test_invalid_match_mode_raises(self):
+        with self.assertRaisesRegex(ValueError, "match_mode"):
+            self.score([], [], "bogus")
+
+
 class OperationScoringTests(unittest.TestCase):
     def test_missing_prediction_counts_as_miss_and_failed_decision(self):
         target = {"item_id": "a", "operation": "value_consistency", "recorded_action": "proceed",

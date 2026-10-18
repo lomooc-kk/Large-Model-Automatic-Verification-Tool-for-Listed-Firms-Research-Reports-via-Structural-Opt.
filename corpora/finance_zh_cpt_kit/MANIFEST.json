@@ -1,0 +1,37 @@
+{
+  "files": {
+    "data/finance_zh.train.jsonl.gz": {
+      "lines": 665605,
+      "bytes": 1143857577,
+      "sha256": "4fc228a52357ac4eb221881c1066e280cfb64fd0f32282d628b450752df0b99c"
+    },
+    "data/finance_zh.val.jsonl.gz": {
+      "lines": 35153,
+      "bytes": 62103999,
+      "sha256": "30059674b83727eb19b24951d277a7febb96ec0491da5601a42e760295431b7e"
+    },
+    "samples/sample_1000.jsonl": {
+      "lines": 1000
+    }
+  },
+  "totals": {
+    "documents_kept": 700758,
+    "documents_raw": 733547,
+    "train": 665605,
+    "val": 35153,
+    "chars": 1387907908,
+    "est_tokens": 1179721721,
+    "distinct_publish_sources": 1319
+  },
+  "quality": {
+    "malformed_or_invalid_utf8": 0,
+    "empty_text": 0,
+    "too_short_dropped": 12542,
+    "empty_title_dropped": 5,
+    "duplicate_dropped": 20239,
+    "replacement_char_dropped": 3,
+    "missing_or_invalid_date": 1,
+    "dup_ratio": 0.027591,
+    "keep_ratio": 0.955301
+  }
+}

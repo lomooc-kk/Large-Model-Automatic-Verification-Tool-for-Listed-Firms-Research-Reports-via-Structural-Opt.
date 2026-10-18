@@ -46,7 +46,8 @@ foreach ($relative in $files.Keys) {
 
 ## 依赖和前台启动
 
-依赖仅为 `onnxruntime==1.30.0`、`tokenizers==0.23.1`、`numpy>=2.3.5,<3`。
+依赖仅为 `onnxruntime==1.30.0`、`tokenizers==0.22.2`、`numpy>=2.3.5,<3`；
+`tokenizers` 与 OpenViking 0.4.23 所依赖的 LiteLLM 版本保持一致。
 无需安装 PyTorch、Transformers、Sentence Transformers 或 FastAPI。
 下面命令由部署操作者选择的隔离环境执行；不会修改全局 Python：
 

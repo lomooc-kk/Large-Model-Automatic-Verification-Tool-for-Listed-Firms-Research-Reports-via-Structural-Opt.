@@ -4,16 +4,21 @@
 
 前置文件：
 
-- 仓库 `.venv-openviking/Scripts/python.exe`，已安装固定版本 OpenViking 及 `local_embedding_server.py` 所需依赖。
+- 仓库 `.venv-openviking/Scripts/python.exe`，已安装固定版本 OpenViking 及 `local_embedding_server.py` 所需依赖。`requirements-openviking.txt` 固定火山引擎 SDK 5.0.50；5.0.51.post1 已改为分包元包，缺少 OpenViking 0.4.23 启动时直接导入的 `volcenginesdkarkruntime`。
 - `pdfparse/deploy/local_embedding_server.py`。
 - `data/local-openviking/models/bge-small-zh-v1.5` 中已经下载并通过脚本校验的模型文件。启动脚本本身不安装包或下载模型。
 
 从仓库根目录运行：
 
 ```powershell
+python -m venv .venv-openviking
+& .\.venv-openviking\Scripts\python.exe -m pip install -r .\pdfparse\deploy\requirements-openviking.txt -r .\pdfparse\deploy\requirements-local-embedding.txt
 & .\pdfparse\deploy\start-local-openviking.ps1
 & .\pdfparse\deploy\stop-local-openviking.ps1
 ```
+
+首次启动前还需按 `README-local-embedding.md` 下载并校验本地模型文件。
+若 `python` 命中 WindowsApps 占位程序，请在创建虚拟环境时改用已安装 Python 的实际可执行文件路径。
 
 可选启动参数为 `-StartupTimeoutSeconds 120` 和 `-EmbeddingThreads 4`；CPU 线程只能设为 1–4。启动时端口 1933 或 1934 已被占用会直接停止，不会接管或结束其他程序。重复启动前先使用配套停止脚本。
 

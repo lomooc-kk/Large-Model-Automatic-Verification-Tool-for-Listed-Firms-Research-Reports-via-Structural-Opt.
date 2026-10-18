@@ -11,6 +11,7 @@ import gzip
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Optional
 
@@ -84,6 +85,14 @@ def _first(record: Dict[str, Any], names: Iterable[str]) -> Optional[str]:
     return None
 
 
+def _first_any(record: Dict[str, Any], names: Iterable[str]) -> Optional[str]:
+    for name in names:
+        value = record.get(name)
+        if value is not None and str(value).strip():
+            return str(value).strip()
+    return None
+
+
 def _chunks(text: str, limit: int = 1800) -> List[str]:
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     result: List[str] = []
@@ -101,7 +110,8 @@ def _chunks(text: str, limit: int = 1800) -> List[str]:
 def import_jsonl(paths: Iterable[Path], kb_dir: Path, *, source_id: str,
                  category: str, role: str, project: str,
                  language: str = "unknown", allow_evaluation: bool = False,
-                 max_records: Optional[int] = None) -> Dict[str, Any]:
+                 max_records: Optional[int] = None,
+                 corpus_revision: Optional[str] = None) -> Dict[str, Any]:
     """Normalize JSONL records into the existing OpenViking KB contract.
 
     Evaluation/development corpora require an explicit opt-in and are exported
@@ -121,6 +131,7 @@ def import_jsonl(paths: Iterable[Path], kb_dir: Path, *, source_id: str,
 
     kb_dir = ensure_dir(Path(kb_dir))
     markdown_dir = ensure_dir(kb_dir / "markdown")
+    imported_at = datetime.now(timezone.utc).isoformat()
     documents, rows, skipped = [], [], []
     for ordinal, (path, line_number, record) in enumerate(iter_jsonl(resolved), 1):
         if max_records is not None and len(documents) >= max_records:
@@ -135,9 +146,17 @@ def import_jsonl(paths: Iterable[Path], kb_dir: Path, *, source_id: str,
         title = _first(record, TITLE_FIELDS) or external_id
         record_sha = hashlib.sha256(json.dumps(record, ensure_ascii=False, sort_keys=True,
                                                separators=(",", ":")).encode("utf-8")).hexdigest()
+        record_date = _first(record, ("date", "published_at", "publish_date", "publication_date"))
+        record_media = _first(record, ("source", "media", "publisher", "source_name"))
+        record_year = _first_any(record, ("year",))
         chunks = _chunks(text)
-        markdown = [f"<!-- source:{source_id} record_sha256:{record_sha} role:{role} -->",
-                    "", f"# {title}", ""]
+        header = f"<!-- source:{source_id} role:{role} record_sha256:{record_sha}"
+        if record_date:
+            header += f" date:{record_date}"
+        if record_media:
+            header += f" media:{record_media}"
+        header += " -->"
+        markdown = [header, "", f"# {title}", ""]
         for index, chunk in enumerate(chunks, 1):
             block_id = f"corpus-{index:04d}"
             markdown.extend([f"<!-- block:{block_id} page:1 type:paragraph bbox:[] -->", chunk, ""])
@@ -147,7 +166,11 @@ def import_jsonl(paths: Iterable[Path], kb_dir: Path, *, source_id: str,
                          "cells": [], "sentences": [], "caption": "", "source_note": "",
                          "confidence": None, "corpus_source": source_id, "corpus_category": category,
                          "corpus_role": role, "corpus_language": language,
-                         "external_id": external_id, "record_sha256": record_sha})
+                         "external_id": external_id, "record_sha256": record_sha,
+                         "corpus_date": record_date, "corpus_media": record_media,
+                         "corpus_year": record_year, "corpus_revision": corpus_revision,
+                         "corpus_imported_at_utc": imported_at,
+                         "corpus_chunk_index": index})
         markdown_path = markdown_dir / f"{doc_id}.md"
         markdown_path.write_text("\n".join(markdown).rstrip() + "\n", encoding="utf-8")
         documents.append({"doc_id": doc_id, "source_path": str(path), "sha256": record_sha,
@@ -162,7 +185,9 @@ def import_jsonl(paths: Iterable[Path], kb_dir: Path, *, source_id: str,
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
     manifest = {"schema_version": "corpus-kb-1.0", "project": project,
                 "corpus": {"source_id": source_id, "category": category, "role": role,
-                           "language": language, "input_files": [str(p) for p in resolved]},
+                           "language": language, "revision": corpus_revision,
+                           "imported_at_utc": imported_at,
+                           "input_files": [str(p) for p in resolved]},
                 "kb_index": str(index_path), "blocks": len(rows), "documents": documents,
                 "skipped": skipped,
                 "viking_targets": [{"doc_id": d["doc_id"], "markdown": d["markdown"],
