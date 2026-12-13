@@ -1,0 +1,512 @@
+[
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "决赛组合",
+    "change": 5.42,
+    "paired95": [
+      2.614,
+      8.39
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "校准定位",
+    "change": 1.72,
+    "paired95": [
+      0.0,
+      3.687
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "决赛组合",
+    "target": "校准定位",
+    "change": -3.7,
+    "paired95": [
+      -7.299,
+      -0.207
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "合并规则",
+    "change": 9.99,
+    "paired95": [
+      6.957,
+      13.121
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "决赛组合",
+    "target": "合并规则",
+    "change": 4.57,
+    "paired95": [
+      2.476,
+      6.876
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "双栏全部",
+    "change": 10.08,
+    "paired95": [
+      7.03,
+      13.217
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "决赛组合",
+    "target": "双栏全部",
+    "change": 4.66,
+    "paired95": [
+      2.572,
+      7.014
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "财务主栏",
+    "change": 19.95,
+    "paired95": [
+      16.319,
+      23.688
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "决赛组合",
+    "target": "财务主栏",
+    "change": 14.53,
+    "paired95": [
+      11.325,
+      17.838
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "分片后全栏",
+    "change": 10.57,
+    "paired95": [
+      7.436,
+      13.79
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "决赛组合",
+    "target": "分片后全栏",
+    "change": 5.15,
+    "paired95": [
+      3.064,
+      7.495
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "分片后主栏",
+    "change": 21.21,
+    "paired95": [
+      17.513,
+      25.137
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "决赛组合",
+    "target": "分片后主栏",
+    "change": 15.79,
+    "paired95": [
+      12.631,
+      18.923
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "恢复后全栏",
+    "change": 10.85,
+    "paired95": [
+      7.696,
+      14.193
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "决赛组合",
+    "target": "恢复后全栏",
+    "change": 5.43,
+    "paired95": [
+      3.262,
+      7.854
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "模型直检",
+    "target": "恢复后主栏",
+    "change": 22.03,
+    "paired95": [
+      18.187,
+      26.159
+    ]
+  },
+  {
+    "model": "ds",
+    "baseline": "决赛组合",
+    "target": "恢复后主栏",
+    "change": 16.61,
+    "paired95": [
+      13.241,
+      19.996
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "决赛组合",
+    "change": 7.28,
+    "paired95": [
+      3.915,
+      10.764
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "校准定位",
+    "change": 8.87,
+    "paired95": [
+      5.407,
+      12.339
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "决赛组合",
+    "target": "校准定位",
+    "change": 1.59,
+    "paired95": [
+      -3.158,
+      6.25
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "合并规则",
+    "change": 17.58,
+    "paired95": [
+      13.338,
+      21.965
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "决赛组合",
+    "target": "合并规则",
+    "change": 10.3,
+    "paired95": [
+      7.285,
+      13.341
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "双栏全部",
+    "change": 18.13,
+    "paired95": [
+      13.821,
+      22.635
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "决赛组合",
+    "target": "双栏全部",
+    "change": 10.85,
+    "paired95": [
+      7.812,
+      13.943
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "财务主栏",
+    "change": 27.38,
+    "paired95": [
+      22.532,
+      32.353
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "决赛组合",
+    "target": "财务主栏",
+    "change": 20.1,
+    "paired95": [
+      16.015,
+      24.127
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "分片后全栏",
+    "change": 16.69,
+    "paired95": [
+      12.001,
+      21.702
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "决赛组合",
+    "target": "分片后全栏",
+    "change": 9.41,
+    "paired95": [
+      5.688,
+      13.274
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "分片后主栏",
+    "change": 27.45,
+    "paired95": [
+      22.444,
+      32.625
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "决赛组合",
+    "target": "分片后主栏",
+    "change": 20.17,
+    "paired95": [
+      15.77,
+      24.612
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "恢复后全栏",
+    "change": 16.54,
+    "paired95": [
+      11.85,
+      21.521
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "决赛组合",
+    "target": "恢复后全栏",
+    "change": 9.26,
+    "paired95": [
+      5.515,
+      13.136
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "模型直检",
+    "target": "恢复后主栏",
+    "change": 27.41,
+    "paired95": [
+      22.439,
+      32.562
+    ]
+  },
+  {
+    "model": "glm",
+    "baseline": "决赛组合",
+    "target": "恢复后主栏",
+    "change": 20.13,
+    "paired95": [
+      15.752,
+      24.538
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "决赛组合",
+    "change": 1.92,
+    "paired95": [
+      -0.423,
+      4.334
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "校准定位",
+    "change": -0.27,
+    "paired95": [
+      -1.146,
+      0.543
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "决赛组合",
+    "target": "校准定位",
+    "change": -2.19,
+    "paired95": [
+      -4.733,
+      0.385
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "合并规则",
+    "change": 5.28,
+    "paired95": [
+      2.998,
+      7.501
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "决赛组合",
+    "target": "合并规则",
+    "change": 3.36,
+    "paired95": [
+      1.972,
+      4.889
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "双栏全部",
+    "change": 5.35,
+    "paired95": [
+      3.056,
+      7.63
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "决赛组合",
+    "target": "双栏全部",
+    "change": 3.43,
+    "paired95": [
+      2.025,
+      5.004
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "财务主栏",
+    "change": 18.32,
+    "paired95": [
+      15.229,
+      21.495
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "决赛组合",
+    "target": "财务主栏",
+    "change": 16.4,
+    "paired95": [
+      13.742,
+      19.132
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "分片后全栏",
+    "change": 5.35,
+    "paired95": [
+      3.056,
+      7.63
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "决赛组合",
+    "target": "分片后全栏",
+    "change": 3.43,
+    "paired95": [
+      2.025,
+      5.004
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "分片后主栏",
+    "change": 18.32,
+    "paired95": [
+      15.229,
+      21.495
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "决赛组合",
+    "target": "分片后主栏",
+    "change": 16.4,
+    "paired95": [
+      13.742,
+      19.132
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "恢复后全栏",
+    "change": 5.35,
+    "paired95": [
+      3.056,
+      7.63
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "决赛组合",
+    "target": "恢复后全栏",
+    "change": 3.43,
+    "paired95": [
+      2.025,
+      5.004
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "模型直检",
+    "target": "恢复后主栏",
+    "change": 18.32,
+    "paired95": [
+      15.229,
+      21.495
+    ]
+  },
+  {
+    "model": "qwen",
+    "baseline": "决赛组合",
+    "target": "恢复后主栏",
+    "change": 16.4,
+    "paired95": [
+      13.742,
+      19.132
+    ]
+  }
+]

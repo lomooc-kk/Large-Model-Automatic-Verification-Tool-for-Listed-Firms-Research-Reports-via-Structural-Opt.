@@ -1,0 +1,92 @@
+[
+  {
+    "model": "历史归档",
+    "baseline": "模型直检",
+    "target": "决赛组合",
+    "change": 3.09,
+    "paired95": [
+      2.006,
+      4.221
+    ]
+  },
+  {
+    "model": "历史归档",
+    "baseline": "模型直检",
+    "target": "校准定位",
+    "change": 0.79,
+    "paired95": [
+      -0.072,
+      1.652
+    ]
+  },
+  {
+    "model": "历史归档",
+    "baseline": "决赛组合",
+    "target": "校准定位",
+    "change": -2.3,
+    "paired95": [
+      -3.769,
+      -0.92
+    ]
+  },
+  {
+    "model": "历史归档",
+    "baseline": "模型直检",
+    "target": "合并规则",
+    "change": 5.84,
+    "paired95": [
+      4.72,
+      7.018
+    ]
+  },
+  {
+    "model": "历史归档",
+    "baseline": "决赛组合",
+    "target": "合并规则",
+    "change": 2.75,
+    "paired95": [
+      1.85,
+      3.673
+    ]
+  },
+  {
+    "model": "历史归档",
+    "baseline": "模型直检",
+    "target": "双栏全部",
+    "change": 5.98,
+    "paired95": [
+      4.841,
+      7.191
+    ]
+  },
+  {
+    "model": "历史归档",
+    "baseline": "决赛组合",
+    "target": "双栏全部",
+    "change": 2.89,
+    "paired95": [
+      1.98,
+      3.841
+    ]
+  },
+  {
+    "model": "历史归档",
+    "baseline": "模型直检",
+    "target": "财务主栏",
+    "change": 7.42,
+    "paired95": [
+      6.087,
+      8.797
+    ]
+  },
+  {
+    "model": "历史归档",
+    "baseline": "决赛组合",
+    "target": "财务主栏",
+    "change": 4.33,
+    "paired95": [
+      3.198,
+      5.476
+    ]
+  }
+]
