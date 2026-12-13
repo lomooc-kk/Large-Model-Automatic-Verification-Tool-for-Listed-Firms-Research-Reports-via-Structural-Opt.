@@ -1,0 +1,83 @@
+{
+  "ds": {
+    "real": {
+      "n": 95,
+      "states": {
+        "一致": 90,
+        "待核": 3,
+        "冲突": 2
+      },
+      "correct": 95,
+      "need": 2,
+      "proposals": 2,
+      "exact": 2,
+      "wrong_edit": 0
+    },
+    "notice": {
+      "n": 110,
+      "states": {
+        "一致": 55,
+        "冲突": 55
+      },
+      "correct": 110,
+      "need": 55,
+      "proposals": 55,
+      "exact": 55,
+      "wrong_edit": 0
+    }
+  },
+  "glm": {
+    "real": {
+      "n": 95,
+      "states": {
+        "一致": 90,
+        "待核": 3,
+        "冲突": 2
+      },
+      "correct": 95,
+      "need": 2,
+      "proposals": 2,
+      "exact": 2,
+      "wrong_edit": 0
+    },
+    "notice": {
+      "n": 110,
+      "states": {
+        "一致": 55,
+        "冲突": 55
+      },
+      "correct": 110,
+      "need": 55,
+      "proposals": 55,
+      "exact": 55,
+      "wrong_edit": 0
+    }
+  },
+  "qwen": {
+    "real": {
+      "n": 95,
+      "states": {
+        "一致": 88,
+        "待核": 5,
+        "冲突": 2
+      },
+      "correct": 93,
+      "need": 2,
+      "proposals": 2,
+      "exact": 2,
+      "wrong_edit": 0
+    },
+    "notice": {
+      "n": 110,
+      "states": {
+        "一致": 55,
+        "冲突": 55
+      },
+      "correct": 110,
+      "need": 55,
+      "proposals": 55,
+      "exact": 55,
+      "wrong_edit": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+范围,A,B,A减B的F1百分点,配对95%下限,配对95%上限
+恢复后全栏,deepseek-flash,glm-5.3-flash,2.863,0.082,5.696
+恢复后全栏,deepseek-flash,qwen3.8-flash,3.51,0.358,6.624
+恢复后全栏,glm-5.3-flash,qwen3.8-flash,0.646,-2.842,4.06
+恢复后主栏,deepseek-flash,glm-5.3-flash,3.171,0.145,6.091
+恢复后主栏,deepseek-flash,qwen3.8-flash,1.726,-1.348,4.745
+恢复后主栏,glm-5.3-flash,qwen3.8-flash,-1.445,-5.059,2.025

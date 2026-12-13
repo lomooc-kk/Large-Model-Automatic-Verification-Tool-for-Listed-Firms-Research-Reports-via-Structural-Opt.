@@ -1,0 +1,146 @@
+{
+  "ds": {
+    "行业声明": {
+      "n": 24,
+      "before_correct": 2,
+      "after_correct": 23,
+      "changed": 23,
+      "gained": 22,
+      "lost": 1,
+      "conflicts": 0,
+      "statuses": {
+        "before": {
+          "冲突": 3,
+          "待核": 21
+        },
+        "after": {
+          "一致": 23,
+          "待核": 1
+        },
+        "expected": {
+          "一致": 22,
+          "待核": 2
+        }
+      }
+    },
+    "同批财务对照": {
+      "n": 30,
+      "before_correct": 30,
+      "after_correct": 30,
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "conflicts": 2,
+      "statuses": {
+        "before": {
+          "一致": 28,
+          "冲突": 2
+        },
+        "after": {
+          "一致": 28,
+          "冲突": 2
+        },
+        "expected": {
+          "一致": 28,
+          "冲突": 2
+        }
+      }
+    }
+  },
+  "glm": {
+    "行业声明": {
+      "n": 24,
+      "before_correct": 4,
+      "after_correct": 23,
+      "changed": 21,
+      "gained": 20,
+      "lost": 1,
+      "conflicts": 0,
+      "statuses": {
+        "before": {
+          "待核": 22,
+          "一致": 2
+        },
+        "after": {
+          "一致": 23,
+          "待核": 1
+        },
+        "expected": {
+          "一致": 22,
+          "待核": 2
+        }
+      }
+    },
+    "同批财务对照": {
+      "n": 30,
+      "before_correct": 30,
+      "after_correct": 30,
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "conflicts": 2,
+      "statuses": {
+        "before": {
+          "一致": 28,
+          "冲突": 2
+        },
+        "after": {
+          "一致": 28,
+          "冲突": 2
+        },
+        "expected": {
+          "一致": 28,
+          "冲突": 2
+        }
+      }
+    }
+  },
+  "qwen": {
+    "行业声明": {
+      "n": 24,
+      "before_correct": 2,
+      "after_correct": 23,
+      "changed": 23,
+      "gained": 22,
+      "lost": 1,
+      "conflicts": 0,
+      "statuses": {
+        "before": {
+          "待核": 24
+        },
+        "after": {
+          "一致": 23,
+          "待核": 1
+        },
+        "expected": {
+          "一致": 22,
+          "待核": 2
+        }
+      }
+    },
+    "同批财务对照": {
+      "n": 30,
+      "before_correct": 29,
+      "after_correct": 29,
+      "changed": 2,
+      "gained": 1,
+      "lost": 1,
+      "conflicts": 2,
+      "statuses": {
+        "before": {
+          "一致": 27,
+          "冲突": 3
+        },
+        "after": {
+          "一致": 27,
+          "冲突": 2,
+          "待核": 1
+        },
+        "expected": {
+          "一致": 28,
+          "冲突": 2
+        }
+      }
+    }
+  }
+}
