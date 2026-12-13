@@ -1,0 +1,152 @@
+[
+  {
+    "type": "filing",
+    "ticker": "000063",
+    "company": "中兴通讯",
+    "period": "2026Q1",
+    "issued": "2026-04-25",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225179186.PDF",
+    "file": "000063_2026Q1.pdf",
+    "pdf_sha256": "3ec579d295100cd8f06396f3bff91e613dd029ff3d09a7ebedbedf2e354073c0"
+  },
+  {
+    "type": "filing",
+    "ticker": "603345",
+    "company": "安井食品",
+    "period": "2025FY",
+    "issued": "2026-03-31",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225063501.PDF",
+    "file": "603345_2025FY.pdf",
+    "pdf_sha256": "6eb301be61562019889cb50096cad6eb211b7872c259916fe2716695a36849eb"
+  },
+  {
+    "type": "filing",
+    "ticker": "601233",
+    "company": "桐昆股份",
+    "period": "2025H1",
+    "issued": "2025-08-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-08-29/1224605516.PDF",
+    "file": "601233_2025H1.pdf",
+    "pdf_sha256": "32c0f43bf5e16211f82a6b5ee0c1fc391217dd2fed7bc5814d2a2932953be753"
+  },
+  {
+    "type": "filing",
+    "ticker": "002422",
+    "company": "科伦药业",
+    "period": "2025H1",
+    "issued": "2025-08-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-08-29/1224614191.PDF",
+    "file": "002422_2025H1.pdf",
+    "pdf_sha256": "b63a3d9bae8f51d2047676844f6b07ee1dfd0a5205b423220da1f79e0f3891cd"
+  },
+  {
+    "type": "filing",
+    "ticker": "003816",
+    "company": "中国广核",
+    "period": "2025H1",
+    "issued": "2025-08-28",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-08-28/1224600805.PDF",
+    "file": "003816_2025H1.pdf",
+    "pdf_sha256": "b5cf9fc8af5eda26889be5b0d23fda6335d0a885379a9fea2900c53af1110f18"
+  },
+  {
+    "type": "filing",
+    "ticker": "002594",
+    "company": "比亚迪",
+    "period": "2026Q1",
+    "issued": "2026-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225233071.PDF",
+    "file": "002594_2026Q1.pdf",
+    "pdf_sha256": "8e07bf9481c450daa0184c8bab218eb5b29f5587fc406116a911903852c0c907"
+  },
+  {
+    "type": "filing",
+    "ticker": "600036",
+    "company": "招商银行",
+    "period": "2026Q1",
+    "issued": "2026-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225231394.PDF",
+    "file": "600036_2026Q1.pdf",
+    "pdf_sha256": "2802004753a3bf4899ebebd55a8bd80d0704390cb791775d528565009d99802d"
+  },
+  {
+    "type": "filing",
+    "ticker": "600941",
+    "company": "中国移动",
+    "period": "2026Q1",
+    "issued": "2026-04-21",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225131150.PDF",
+    "file": "600941_2026Q1.pdf",
+    "pdf_sha256": "2509da6ac58653c6416f8306e956fbdae8708370735e3c38023bdf964eadaba9"
+  },
+  {
+    "type": "filing",
+    "ticker": "000333",
+    "company": "美的集团",
+    "period": "2026Q1",
+    "issued": "2026-04-30",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225259066.PDF",
+    "file": "000333_2026Q1.pdf",
+    "pdf_sha256": "a1a977c0ab10e36d744d45edc8ce3253666dff58f6ebb86efba40299eed02ef7"
+  },
+  {
+    "type": "filing",
+    "ticker": "601899",
+    "company": "紫金矿业",
+    "period": "2025FY",
+    "issued": "2026-03-21",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225023677.PDF",
+    "file": "601899_2025FY.pdf",
+    "pdf_sha256": "a2c094d6e828decedb6ca7687fd7fd241ad6829a1a7d9f9102b31407a21bde04"
+  },
+  {
+    "type": "filing",
+    "ticker": "002714",
+    "company": "牧原股份",
+    "period": "2026Q1",
+    "issued": "2026-04-22",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225136604.PDF",
+    "file": "002714_2026Q1.pdf",
+    "pdf_sha256": "a76c038a0478dc26a9ac68acb31607e326bc060bd9765a23ac293ab51bfaafea"
+  },
+  {
+    "type": "filing",
+    "ticker": "002352",
+    "company": "顺丰控股",
+    "period": "2026Q1",
+    "issued": "2026-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225231842.PDF",
+    "file": "002352_2026Q1.pdf",
+    "pdf_sha256": "72a07309388abcdce1aad7f33307c1693446a04cd435fbb2e656ba582f8ef5e2"
+  },
+  {
+    "type": "filing",
+    "ticker": "600388",
+    "company": "龙净环保",
+    "period": "2026Q1",
+    "issued": "2026-04-22",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225134498.PDF",
+    "file": "600388_2026Q1.pdf",
+    "pdf_sha256": "94cbf3751faff46f16f2691176790af8d1ba9f11c1b601037e9e2ed28fc1814a"
+  },
+  {
+    "type": "filing",
+    "ticker": "600048",
+    "company": "保利发展",
+    "period": "2026Q1",
+    "issued": "2026-04-28",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225214016.PDF",
+    "file": "600048_2026Q1.pdf",
+    "pdf_sha256": "411d219085c216161087705c594769df6cd4e7e9faf32ed4f92b8c0bff2ff3cf"
+  },
+  {
+    "type": "filing",
+    "ticker": "002517",
+    "company": "恺英网络",
+    "period": "2026Q1",
+    "issued": "2026-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225225847.PDF",
+    "file": "002517_2026Q1.pdf",
+    "pdf_sha256": "6fdf877ea8d16fdf57354d3e0af88a492640f8d44aee2d840b78af724d961520"
+  }
+]
