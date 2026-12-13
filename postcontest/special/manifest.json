@@ -1,0 +1,23 @@
+{
+  "code_locked_utc": "2026-12-13T14:36:11+00:00",
+  "labels_locked_utc": "2026-12-13T15:02:13+00:00",
+  "snapshot_utc": "2026-12-13T15:04:03+00:00",
+  "reserved_issuers": 210,
+  "panel_issuers": 96,
+  "sha256": {
+    "cases.jsonl": "3fad15c4e4d10fb0c01270634898784dc621a91bd9b6cd425a772701e32cf2ff",
+    "reports.csv": "da19aba964b89799da163c11e2696c7809a48c5c2239784fc8223fd132b1962d",
+    "filings.csv": "f156fbcead7c3a263f8a5f721dc0f422c3f6b91f6caa926674b632682be1ddd6",
+    "evidence.csv": "eda3375cc222fb75ff4b7e88ce4cd15a7522fa03c59edfc1d3eb3c70321fb6fe",
+    "predictions.csv": "8928650a458d0397ecf60e8e3550989800c87131b7268641d7f3281f09c34d41",
+    "review_queue.csv": "6f3846d3e022fa9f1e2a3b626c0f5955877ee9d1200baff98ea65ccc7d88dad7",
+    "summary.json": "26c7e3c30fb3241de59833526c49e96f4686b9f81ed5d569c63fc9415e4df728"
+  },
+  "engine_sha256": {
+    "report_claims.py": "cc84a305a3bb73b41c5dd9e4855ad72833dee8f397961bb6c0eb7043fa3d109f",
+    "report_checks.py": "36ad384931c88923140139cc2d6bbc25e51fe0a7dd9d8726109a40ff73cf9cf8",
+    "report_edits.py": "509ebf0fdc74b075fed60eb2cd100a6fc08c868616489ecdd295c6d1a4c501b3",
+    "report_scope.py": "85b257db0e01534a477a85ae8637ce387e9ab959f9725b23487aae73b944a0a2",
+    "report_extensions.py": "ddc5cb7ba443fc903afd972122431d7e8900de0440b4e2c711a3aafff4bd5f4d"
+  }
+}
