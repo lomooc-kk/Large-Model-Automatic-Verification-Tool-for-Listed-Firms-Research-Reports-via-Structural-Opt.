@@ -1,0 +1,7 @@
+/results/
+/data/raw/
+/data/supplement/raw/
+__pycache__/
+*.pyc
+*.sqlite*
+.env*

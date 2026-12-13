@@ -1,0 +1,11 @@
+{
+  "example.jsonl": "6c82aa6a8101cccb2ad59bc00e48ef476120d8c9e15b48f6dc53c8692019efa4",
+  "fulltext-example.jsonl": "9019e5edebca135caa31ae96e764e1b7f10e8454ecac1454e0d1f6e674ad348b",
+  "notice-example.jsonl": "e58715d3795d8603a5230e284495ce3ed3deb21a9ea979078388d0375e9daf2c",
+  "ready/disclosures.jsonl": "c95599c756fc99f4cc1f2583c8aec36b469251e015b56ae50c8ebe314e5e7e2e",
+  "ready/industry_evidence.jsonl": "3dcaec963ab919e976d5047b539248b9751d80361a521e8aafdada0adf7c9089",
+  "ready/ov_queries.jsonl": "aa1aa0cf4686b4bf0911f71cb192d80dcecf9547d7608049c2fca17ccd67df19",
+  "sources.lock.json": "0740aa461d78c4ff964474ac13ec3e3d49df1699bc94129b6e857a2d091be7fd",
+  "supplement/pairs.psv": "be9f7cd2653066b7b96f64bc5483f63853e5af116d6aa05ffe8384011b7a1d2d",
+  "supplement/sources.lock.json": "23d90741dc1519cbb852e135c3977517dd1a4bc8953d7252e003e7b0990e65fc"
+}
